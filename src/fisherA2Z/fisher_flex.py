@@ -2538,9 +2538,12 @@ class FisherFlex:
         res = self.forecast(**(forecast_params or {}))
 
         m = model if model is not None else self._model()
-        np.save("tmp",self.nz_source_fid)
+        #np.save("tmp",self.nz_source_fid)
         d_cen = m.data_vector(self.fid, self.layout, nz_src=self.nz_source_fid)
         d_true = m.data_vector(self.fid, self.layout, nz_src=nz_truth)
+        np.savetxt("true.txt", nz_truth)
+        np.savetxt("z.txt", self.z)
+        np.savetxt("central.txt", self.nz_source_fid)
 
         # The re-modelled baseline must reproduce the cached fiducial vector.
         # If it does not, the npz is stale or the cosmology has moved, and the
